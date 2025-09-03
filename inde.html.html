@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Information Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fce4ec; /* light pink background */
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #333;
+    }
+
+    .form-container {
+      background-color: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(156, 39, 176, 0.3); /* violet shadow */
+      width: 100%;
+      max-width: 500px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 24px;
+      color: #d81b60; /* deep pink */
+    }
+
+    label {
+      font-size: 14px;
+      margin-bottom: 6px;
+      color: #6a1b9a; /* violet */
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ba68c8; /* violet border */
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(90deg, #ec407a, #8e24aa); /* pink to violet */
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      background: linear-gradient(90deg, #f06292, #9c27b0); /* brighter on hover */
+    }
+
+    .form-footer {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 12px;
+      color: #777;
+    }
+
+    .form-footer a {
+      color: #ab47bc; /* violet link */
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .form-footer a:hover {
+      text-decoration: underline;
+      color: #ec407a; /* pink hover */
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Personal Information Form</h2>
+    
+    <form id="personalInfoForm">
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name" required><br>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required><br>
+
+      <label for="phone">Phone Number:</label>
+      <input type="tel" id="phone" name="phone" required><br>
+
+      <label for="address">Address:</label>
+      <textarea id="address" name="address" rows="4" required></textarea><br>
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <div class="form-footer">
+      <p>Need help? <a href="mailto:support@domain.com">Contact Support</a></p>
+    </div>
+  </div>
+
+  <script>
+    const scriptURL = "https://script.google.com/macros/s/AKfycbzLjRfPIEcPq-VVNEoAN3-2JLVQpDdpuVkVy2EclwpCvc0elPv5UNafZ4g0rIxTBgg7/exec"; // Replace with your Web App URL
+    
+    document.getElementById("personalInfoForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const formData = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        phone: document.getElementById("phone").value,
+        address: document.getElementById("address").value
+      };
+
+      fetch(scriptURL, {
+        method: "POST",
+        body: JSON.stringify(formData)
+      })
+      .then(response => response.text())
+      .then(message => alert(message))
+      .catch(error => console.error("Error:", error));
+    });
+  </script>
+</body>
+</html>
